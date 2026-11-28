@@ -133,7 +133,7 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
               color: 'var(--text-muted)',
             }}
           >
-            &copy; {new Date().getFullYear()} Ayush Prakash. Official Brand Identity &bull; Black Luxury Glassmorphism.
+            &copy; {new Date().getFullYear()} Ayush Prakash. Official Brand Identity
           </div>
 
           <div

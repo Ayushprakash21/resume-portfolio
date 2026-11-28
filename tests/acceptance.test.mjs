@@ -252,6 +252,8 @@ test('MASTER ACCEPTANCE SUITE: AYUSH PRAKASH — AP PERSONAL BRAND IDENTITY & BL
     assert.ok(footer.includes('GitHub'), 'Footer has GitHub');
     assert.ok(footer.includes('Email'), 'Footer has Email');
     assert.ok(footer.includes('Back to Top'), 'Footer has Back to Top button');
+    assert.ok(!footer.includes('Black Luxury Glassmorphism'), 'Footer must NOT render "Black Luxury Glassmorphism"');
+    assert.ok(footer.includes('Official Brand Identity'), 'Footer renders Official Brand Identity');
   });
 
   // Test 19: Admin Login & Dashboard AP Monogram Branding
