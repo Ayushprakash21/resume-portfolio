@@ -860,9 +860,6 @@ export const ResumeGeneratorModal: React.FC<ResumeGeneratorModalProps> = ({
                             <span style={{ fontSize: '13px', fontWeight: 700, color: '#000000' }}>
                               {p.name} {p.category ? `| ${p.category}` : ''}
                             </span>
-                            {p.period && (
-                              <span style={{ fontSize: '12px', color: '#666666' }}>{p.period}</span>
-                            )}
                           </div>
                           {p.description && (
                             <div style={{ fontSize: '12px', color: '#333333', marginTop: '2px' }}>

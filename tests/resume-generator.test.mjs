@@ -47,16 +47,45 @@ test('Resume Generator: extractResumeData correctly compiles authoritative CMS d
   // Summary
   assert.ok(data.summary.includes('Operations professional with over five years'));
 
-  // Experience (all 7 employers)
+  // Experience (all 7 employers with employment dates visible)
   assert.equal(data.experience.length, 7);
   assert.equal(data.experience[0].employer, 'Tata Consultancy Services (TCS)');
   assert.equal(data.experience[0].jobTitle, 'Senior Process Associate - Supply Chain Operations');
   assert.equal(data.experience[0].bullets.length, 5);
+  data.experience.forEach((e) => {
+    assert.ok(e.period, `Employment record for ${e.employer} must retain its date period`);
+  });
 
-  // Projects (both personal projects)
+  // Projects (projects must NOT display dates/period)
   assert.equal(data.projects.length, 2);
   assert.equal(data.projects[0].name, 'Orion-9');
   assert.equal(data.projects[1].name, 'ApplyWise AI');
+  data.projects.forEach((p) => {
+    assert.equal(p.period, undefined, `Project ${p.name} must not contain a date period`);
+  });
+
+  // Test with mock projects that have start/end/isCurrent dates
+  const mockProjectsWithDates = [
+    {
+      ...DEFAULT_PROJECTS[0],
+      name: 'Every Bazaar',
+      category: 'Personal Project',
+      startDate: '2024',
+      endDate: 'Present',
+      isCurrent: true,
+    },
+  ];
+  const dataWithDates = extractResumeData(
+    DEFAULT_PROFILE,
+    DEFAULT_ABOUT_SETTINGS,
+    DEFAULT_EXPERIENCES,
+    mockProjectsWithDates,
+    DEFAULT_SKILLS,
+    DEFAULT_EDUCATION,
+    DEFAULT_CERTIFICATIONS,
+    DEFAULT_RESUME_GENERATOR_SETTINGS
+  );
+  assert.equal(dataWithDates.projects[0].period, undefined, 'Every Bazaar project must not display dates in ATS resume');
 
   // Skills (all 5 categories)
   assert.equal(data.skills.length, 5);
@@ -128,4 +157,7 @@ test('Resume Generator: UI components exist and are hooked up to public site & a
   assert.ok(adminResumeSrc.includes('handleSaveAtsSettings'));
   assert.ok(adminResumeSrc.includes('handleAdminAtsDownloadPdf'));
   assert.ok(adminResumeSrc.includes('handleAdminAtsDownloadDocx'));
+
+  const modalSrc = fs.readFileSync(path.resolve('src/components/resume/ResumeGeneratorModal.tsx'), 'utf-8');
+  assert.ok(!modalSrc.includes('{p.period'), 'ResumeGeneratorModal must not render p.period for projects');
 });

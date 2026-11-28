@@ -235,12 +235,11 @@ export function extractResumeData(
         highlights.push(p.shortDescription.trim());
       }
 
-      const period = p.startDate ? `${p.startDate}${p.endDate ? ` – ${p.endDate}` : ''}` : undefined;
-
+      // Project dates/period are deliberately omitted from ATS resumes per specification
       return {
         name: p.name,
         category: p.category || p.subtitle,
-        period,
+        period: undefined,
         description: p.shortDescription || p.description,
         technologies: p.technologyStack || p.skillsUsed || [],
         highlights,
@@ -528,19 +527,12 @@ export function generatePdf(data: ATSResumeData): jsPDF {
     data.projects.forEach((proj) => {
       ensureSpace(11);
 
-      // Line 1: Name + Category + Period
+      // Line 1: Name + Category (Project dates/period omitted per specification)
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9.5);
       doc.setTextColor(15, 15, 15);
       const nameText = proj.category ? `${proj.name}  |  ${proj.category}` : proj.name;
       doc.text(nameText, marginX, currentY);
-
-      if (proj.period) {
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8.5);
-        doc.setTextColor(80, 80, 80);
-        doc.text(proj.period, pageWidth - marginX, currentY, { align: 'right' });
-      }
       currentY += 4.0;
 
       // Line 2: Description
@@ -952,16 +944,6 @@ export async function generateDocxBlob(data: ATSResumeData): Promise<Blob> {
               color: '000000',
               font: 'Calibri',
             }),
-            ...(proj.period
-              ? [
-                  new TextRun({
-                    text: `  \u2014  ${proj.period}`,
-                    size: 18,
-                    color: '555555',
-                    font: 'Calibri',
-                  }),
-                ]
-              : []),
           ],
         })
       );
